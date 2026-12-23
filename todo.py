@@ -30,7 +30,9 @@ class TodoList:
 
     def add_task(self, title: str) -> TodoItem:
         clean_title = self._normalize_title(title)
-        # intentional bug for CI alert test
+        if any(item.title == clean_title for item in self._tasks):
+        
+            raise ValueError(f"待辦事項已存在：{clean_title}")
         new_item = TodoItem(title=clean_title)
         self._tasks.append(new_item)
         return replace(new_item)
